@@ -15,6 +15,7 @@ use Magento\Framework\Escaper;
 /** @var Escaper $escaper */
 
 $inputId = $block->getInputId();
+$componentRestrictions = $block->getComponentRestrictions();
 ?>
 <div class="google-maps-input">
     <label for="<?= $escaper->escapeHtmlAttr($inputId) ?>"><?= $escaper->escapeHtml(__('Location Search')) ?></label>
@@ -27,9 +28,11 @@ $inputId = $block->getInputId();
         new google.maps.places.Autocomplete(
             document.getElementById("<?= $escaper->escapeJs($inputId) ?>"),
             {
-                types: ["geocode"],
+                <?php if ($componentRestrictions !== ''): ?>
                 <?php /* the restrictions are JavaScript of the widget, entered in the admin */ ?>
-                componentRestrictions: {<?= /* @noEscape */ $block->getComponentRestrictions() ?>}
+                componentRestrictions: {<?= /* @noEscape */ $componentRestrictions ?>},
+                <?php endif; ?>
+                types: ["geocode"]
             }
         );
     });

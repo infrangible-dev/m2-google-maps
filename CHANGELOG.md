@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.3
+
+### Fixed
+
+- The autocomplete widget without component restrictions caused the error "InvalidValueError: setComponentRestrictions:
+  in property country: not a string" of Google Maps.
+
 ## 2.0.2
 
 ### Changed
